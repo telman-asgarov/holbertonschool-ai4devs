@@ -5,7 +5,7 @@ int main(void)
     char correct_username[] = "admin";
     char entered_username[] = "admin";
 
-    if (entered_username == correct_username)
+    if (strcmp(entered_username, correct_username) == 0)
     {
         printf("Login successful!\n");
     }

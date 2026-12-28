@@ -5,7 +5,7 @@ def calculate_discount(price, discount_percent):
     if discount_percent < 0 or discount_percent > 100:
         return None
 
-    discount_amount = discount_percent / 100
+    discount_amount = price * discount_percent / 100
     final_price = price - discount_amount
 
     return final_price

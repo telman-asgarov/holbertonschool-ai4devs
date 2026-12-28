@@ -1,6 +1,12 @@
 function getUserName(user) {
+    if (!user) {
+        return "Guest";
+    }
+
     return user.name.toUpperCase();
 }
+
+
 
 function displayUser(user) {
     const name = getUserName(user);
