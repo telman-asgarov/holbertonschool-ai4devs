@@ -66,4 +66,44 @@ Both approaches safely handle null values.
 
 ## Bug 4 – bug4.js
 
-**AI Diagnosis:** The loop condition uses `<=` instead of
+**AI Diagnosis:** The loop condition uses `<=` instead of `<`. This causes the loop to access an index equal to the array length, which is outside the valid array indexes. The resulting `undefined` value causes the total to become `NaN`.
+
+**Suggested Fix:**
+```javascript
+for (let i = 0; i < numbers.length; i++) {
+    total += numbers[i];
+}
+```
+
+**Alternative Fix:**
+```javascript
+for (const number of numbers) {
+    total += number;
+}
+```
+
+Both approaches correctly iterate through the array.
+
+**Result:** Fix works as expected. Both implementations were tested using `node bug4.js` and produced the correct output: `Total: 100`.
+
+---
+
+## Bug 5 – bug5.c
+
+**AI Diagnosis:** The `==` operator compares memory addresses rather than the contents of character arrays in C. Although both arrays contain the same username, they are stored at different memory locations.
+
+**Suggested Fix:**
+
+Include the string library:
+```c
+#include <string.h>
+```
+
+Replace the comparison with:
+```c
+if (strcmp(entered_username, correct_username) == 0)
+```
+
+**Alternative Fixes Tested:** None. Using `strcmp()` is the standard solution for comparing strings in C.
+
+**Result:** Fix works as expected. The program was successfully compiled using `gcc bug5.c -o bug5` and executed using `./bug5`. It displayed `Login successful!`.
